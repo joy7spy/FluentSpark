@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}AI Tutor{% endblock %}
+{% block content %}<h1>🤖 Spark — your Gemini AI tutor</h1>
+{% if not configured %}<div class="msg error">Gemini is not configured. Add <code>GEMINI_API_KEY</code> to your <code>.env</code> file and restart the server (see README).</div>{% endif %}
+<div class="card mb"><p>Ask grammar questions, check sentences, learn idioms or get explanations at your level.</p>
+<form method="post" action="{% url 'tutor:new' %}">{% csrf_token %}<input type="hidden" name="mode" value="tutor"><button class="btn">+ New chat</button></form></div>
+<h2>Your chats</h2><div class="card">{% for s in sessions %}<div class="row between" style="padding:6px 0"><a href="{% url 'tutor:chat' s.pk %}">{{ s.title }}</a><span class="row"><span class="muted small">{{ s.updated|timesince }} ago</span>
+<form method="post" action="{% url 'tutor:delete' s.pk %}">{% csrf_token %}<button class="btn sm ghost" onclick="return confirm('Delete this chat?')">🗑</button></form></span></div>{% empty %}<p class="muted">No chats yet.</p>{% endfor %}</div>{% endblock %}

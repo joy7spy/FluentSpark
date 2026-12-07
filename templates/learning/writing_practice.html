@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Writing{% endblock %}
+{% block content %}<a href="{% url 'learning:writing' %}">← Writing</a><h1>{% if prompt %}{{ prompt.title }}{% else %}Free writing{% endif %}</h1>
+{% if prompt %}<div class="card mb"><p>{{ prompt.prompt }}</p><span class="muted small">Aim for at least {{ prompt.min_words }} words.</span></div>{% else %}<p class="muted">Write anything you like and get instant AI feedback.</p>{% endif %}
+<form id="write-form" data-url="{% url 'learning:writing_submit' %}" {% if prompt %}data-prompt="{{ prompt.pk }}"{% endif %}>
+<textarea id="write-text" placeholder="Start writing here…" maxlength="5000" style="min-height:240px" required></textarea>
+<div class="row between mt"><span class="muted">Words: <b id="wc">0</b></span><button class="btn" id="write-go" type="submit">Get AI feedback</button></div></form>
+<div class="card mt hidden" id="write-out"></div>{% endblock %}

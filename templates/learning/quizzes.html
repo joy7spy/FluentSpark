@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load fs %}{% block title %}Quizzes{% endblock %}
+{% block content %}<div class="row between"><h1>Quizzes</h1><a class="btn" href="{% url 'tutor:quiz_generator' %}">🎲 Generate an AI quiz</a></div>
+<div class="grid g3">{% for q in quizzes %}<div class="card"><div class="row between"><span class="badge {{ q.level }}">{{ q.level }}</span><span class="muted small">{{ q.get_kind_display }}</span></div><h3 class="mt">{{ q.title }}</h3>
+<div class="row between"><span class="small muted">{% with b=best|get_item:q.id %}{% if b is not None %}Best: {{ b }}%{% endif %}{% endwith %}</span><a class="btn sm" href="{% url 'learning:quiz' q.pk %}">Start</a></div></div>{% endfor %}</div>
+{% if mine %}<h2 class="mt">My AI quizzes</h2><div class="grid g3">{% for q in mine %}<div class="card"><h3>{{ q.title }}</h3><a class="btn sm" href="{% url 'learning:quiz' q.pk %}">Start</a></div>{% endfor %}</div>{% endif %}{% endblock %}

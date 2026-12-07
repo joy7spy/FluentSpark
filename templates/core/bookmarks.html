@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Bookmarks{% endblock %}
+{% block content %}<h1>Bookmarks</h1><div class="card">{% for b in items %}<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line)"><span><span class="badge">{{ b.kind|title }}</span> <a href="{{ b.url }}">{{ b.title }}</a></span>
+<button class="btn sm ghost bm on" data-bm="{{ b.kind }}" data-id="{{ b.obj_id }}" data-url="{% url 'core:bookmark_toggle' %}">★ Saved</button></div>{% empty %}<p class="muted">Nothing saved yet. Use the ☆ Save button on articles, lessons, listening exercises and posts.</p>{% endfor %}</div>{% endblock %}

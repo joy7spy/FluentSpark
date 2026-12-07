@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load fs %}{% block title %}{{ l.title }}{% endblock %}
+{% block content %}<a href="{% url 'learning:grammar' %}">← Grammar</a>
+<div class="card mt lesson"><div class="row between"><span class="badge {{ l.level }}">{{ l.level }}</span><button class="btn sm ghost bm {% if saved %}on{% endif %}" data-bm="grammar" data-id="{{ l.pk }}" data-url="{% url 'core:bookmark_toggle' %}">{% if saved %}★ Saved{% else %}☆ Save{% endif %}</button></div>
+<h1>{{ l.title }}</h1>{{ l.content|md }}</div>
+<h2 class="mt">Practice</h2>{% for q in quizzes %}<a class="btn" href="{% url 'learning:quiz' q.pk %}">Take quiz: {{ q.title }}</a>{% empty %}<p class="muted">No quiz yet. Try the <a href="{% url 'tutor:quiz_generator' %}">AI quiz generator</a>.</p>{% endfor %}{% endblock %}

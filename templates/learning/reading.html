@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Reading{% endblock %}
+{% block content %}<h1>📖 Reading & articles</h1><p class="muted">Click any word inside an article to see its meaning.</p>
+<form class="row mb"><input name="q" value="{{ q }}" placeholder="Search articles…" style="max-width:300px"><button class="btn ghost">Search</button></form>
+{% include "learning/_levels.html" %}
+<div class="grid g3">{% for a in articles %}<div class="card"><div class="row between"><span class="badge {{ a.level }}">{{ a.level }}</span><span class="muted small">{{ a.category }}</span></div>
+<h3 class="mt">{{ a.title }}</h3><p class="muted small">{{ a.summary }}</p><div class="row between"><span class="small muted">⏱ {{ a.read_minutes }} min</span><a class="btn sm" href="{% url 'learning:article' a.slug %}">Start reading</a></div></div>{% empty %}<p class="muted">No articles found.</p>{% endfor %}</div>{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Moderation{% endblock %}
+{% block content %}<a href="{% url 'community:feed' %}">← SparkSpace</a><h1>🛡 Moderation queue</h1>
+<div class="pills"><a class="pill {% if status == 'open' %}on{% endif %}" href="?status=open">Open</a><a class="pill {% if status == 'removed' %}on{% endif %}" href="?status=removed">Removed</a><a class="pill {% if status == 'dismissed' %}on{% endif %}" href="?status=dismissed">Dismissed</a></div>
+{% for r in reports %}<div class="card mb"><div class="row between"><span class="badge">{{ r.get_reason_display }}</span><span class="muted small">{{ r.created|timesince }} ago</span></div>
+{% if r.post %}<h3>Post: <a href="{% url 'community:post' r.post.pk %}">{{ r.post.title }}</a> {% if r.post.hidden %}<span class="badge">hidden</span>{% endif %}</h3><p>{{ r.post.body|truncatechars:300 }}</p>{% elif r.comment %}<h3>Comment on <a href="{% url 'community:post' r.comment.post_id %}">post #{{ r.comment.post_id }}</a> {% if r.comment.hidden %}<span class="badge">hidden</span>{% endif %}</h3><p>{{ r.comment.body|truncatechars:300 }}</p>{% else %}<p class="muted">Content already deleted.</p>{% endif %}
+{% if r.details %}<p class="muted small">Reporter note: {{ r.details }}</p>{% endif %}
+{% if r.status == 'open' %}<div class="row"><form method="post" action="{% url 'community:moderate' r.pk 'remove' %}">{% csrf_token %}<button class="btn sm danger">Remove content</button></form><form method="post" action="{% url 'community:moderate' r.pk 'dismiss' %}">{% csrf_token %}<button class="btn sm ghost">Dismiss / restore</button></form></div>{% endif %}</div>
+{% empty %}<div class="card"><p class="muted">No reports in this list. 🎉</p></div>{% endfor %}{% endblock %}

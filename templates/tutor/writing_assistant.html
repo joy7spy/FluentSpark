@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Writing assistant{% endblock %}
+{% block content %}<h1>📝 AI writing assistant</h1>
+{% if not configured %}<div class="msg error">Gemini is not configured. Add GEMINI_API_KEY to .env (see README).</div>{% endif %}
+<form id="write-form" data-url="{% url 'tutor:writing_api' %}"><textarea id="write-text" placeholder="Paste or write your text here…" maxlength="4000" required style="min-height:200px"></textarea>
+<div class="row between mt"><span class="muted">Words: <b id="wc">0</b></span>
+<div class="row"><select id="task" style="width:auto"><option value="feedback">Full feedback & score</option><option value="proofread">Proofread only</option><option value="formal">Make it formal</option><option value="casual">Make it casual</option><option value="simplify">Simplify</option><option value="expand">Expand</option></select><button class="btn" id="write-go">Improve my text</button></div></div></form>
+<div class="card mt hidden" id="write-out"></div>{% endblock %}

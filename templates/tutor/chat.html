@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}{{ s.title }}{% endblock %}
+{% block content %}<a href="{% if s.mode == 'conversation' %}{% url 'tutor:conversation' %}{% else %}{% url 'tutor:home' %}{% endif %}">← Back</a>
+<div class="row between"><h1>{% if s.mode == 'conversation' %}💬 {% else %}🤖 {% endif %}{{ s.title }}</h1>{% if s.mode == 'conversation' %}<span class="badge">Role-play · corrections appear as 💡 Tips</span>{% endif %}</div>
+{% if not configured %}<div class="msg error">Gemini is not configured — replies will fail until GEMINI_API_KEY is set in .env.</div>{% endif %}
+<div class="card"><div class="chat" id="chat-box">{% for m in msgs %}<div class="bub {{ m.role }}">{{ m.content }}</div>{% endfor %}</div>
+<form class="row mt" id="chat-form" data-url="{% url 'tutor:send' s.pk %}"><textarea id="chat-input" rows="2" style="min-height:54px;flex:1" maxlength="1500" placeholder="Type your message… (Enter to send)"></textarea><button class="btn">Send</button></form></div>{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load fs %}{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="card row between"><div class="row"><span class="av" style="background:var(--brand);width:64px;height:64px;font-size:1.6rem">{{ me.name|initial }}</span>
+<div><h1 style="margin:0">{{ me.name }}</h1><div class="muted">@{{ user.username }} · {{ me.get_level_display }} · {{ me.get_goal_display }}</div>{% if me.bio %}<p style="margin:6px 0 0">{{ me.bio }}</p>{% endif %}</div></div>
+<a class="btn ghost" href="{% url 'accounts:settings' %}">Edit profile</a></div>
+<div class="grid g4 mt">
+<div class="card stat"><span class="ic">⭐</span><div><span class="muted small">Total XP</span><b>{{ me.xp }}</b></div></div>
+<div class="card stat"><span class="ic">🔥</span><div><span class="muted small">Current streak</span><b>{{ me.streak }} days</b></div></div>
+<div class="card stat"><span class="ic">🏆</span><div><span class="muted small">Longest streak</span><b>{{ me.longest_streak }} days</b></div></div>
+<div class="card stat"><span class="ic">🎖️</span><div><span class="muted small">Rank</span><b>Level {{ me.rank }}</b></div></div></div>
+<h2 class="mt">Skills</h2><div class="grid g3">{% for s in skills %}<a class="skill {{ s.cls }}" href="{% url s.url %}"><div class="ic">{{ s.icon }}</div><b>{{ s.name }}</b><div class="small muted">{{ s.pct }}%</div><div class="bar"><i style="width:{{ s.pct }}%"></i></div></a>{% endfor %}</div>
+<p class="muted small mt">Your SparkSpace alias (shown instead of your name): <b>{{ me.alias }}</b></p>
+{% endblock %}

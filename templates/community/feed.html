@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load fs %}{% block title %}SparkSpace{% endblock %}
+{% block content %}<div class="row between"><div><h1>✨ SparkSpace</h1><p class="muted">An anonymous, kind community for English learners. You appear only as an alias.</p></div>
+<div class="row"><a class="btn" href="{% url 'community:new' %}">+ Share something</a>{% if mod %}<a class="btn ghost" href="{% url 'community:moderation' %}">🛡 Moderation</a>{% endif %}</div></div>
+<div class="pills"><a class="pill {% if not cat %}on{% endif %}" href="?sort={{ sort }}">All</a>{% for k, v in cats %}<a class="pill {% if cat == k %}on{% endif %}" href="?cat={{ k }}&sort={{ sort }}">{{ v }}</a>{% endfor %}
+<span class="sp"></span><a class="pill {% if sort == 'new' %}on{% endif %}" href="?cat={{ cat }}&sort=new">Newest</a><a class="pill {% if sort == 'top' %}on{% endif %}" href="?cat={{ cat }}&sort=top">Top</a></div>
+{% for p in posts %}<div class="card mb"><div class="row"><span class="av" style="background:hsl({{ p.alias|length }}{{ p.id }}0,55%,48%)">{{ p.alias|initial }}</span><div><b>{{ p.alias }}</b><div class="muted small">{{ p.get_category_display }} · {{ p.created|timesince }} ago</div></div></div>
+<h3 class="mt"><a href="{% url 'community:post' p.pk %}">{{ p.title }}</a></h3><p>{{ p.body|truncatechars:240 }}</p>
+<div class="row between">{% with obj=p target="post" %}{% include "community/_post_actions.html" %}{% endwith %}<a href="{% url 'community:post' p.pk %}">💬 {{ p.ncomments }} comments</a></div></div>
+{% empty %}<div class="card center"><p class="muted">No posts here yet. Be the first to share!</p></div>{% endfor %}
+<p class="muted small center">Be kind. No personal info. Report anything that feels unsafe.</p>{% endblock %}

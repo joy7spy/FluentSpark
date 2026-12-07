@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}New post{% endblock %}
+{% block content %}<a href="{% url 'community:feed' %}">← SparkSpace</a><h1>Share something</h1>
+<div class="card"><p class="muted">You'll post anonymously as <b>{{ me.alias }}</b>. Don't share emails, phone numbers or links.</p>
+<form method="post">{% csrf_token %}<label>Category</label><select name="category">{% for k, v in cats %}<option value="{{ k }}" {% if k == cat %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+<label>Title</label><input name="title" value="{{ title|default:'' }}" maxlength="120" required><label>What's on your mind?</label><textarea name="body" maxlength="3000" required>{{ body|default:'' }}</textarea>
+<button class="btn mt">Post anonymously</button></form></div>{% endblock %}

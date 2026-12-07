@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Grammar{% endblock %}
+{% block content %}<div class="row between"><h1>🧩 Grammar lessons</h1><a class="btn ghost" href="{% url 'learning:quizzes' %}">All quizzes</a></div>
+{% include "learning/_levels.html" %}
+<div class="grid g3">{% for l in lessons %}<div class="card"><span class="badge {{ l.level }}">{{ l.level }}</span><h3 class="mt">{{ l.title }}</h3><p class="muted small">{{ l.summary }}</p><a class="btn sm" href="{% url 'learning:lesson' l.slug %}">Open lesson</a></div>{% empty %}<p class="muted">No lessons for this level.</p>{% endfor %}</div>{% endblock %}

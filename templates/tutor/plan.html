@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load fs %}{% block title %}Learning plan{% endblock %}
+{% block content %}<h1>🗺️ Personalised learning plan</h1>
+{% if not configured %}<div class="msg error">Gemini is not configured. Add GEMINI_API_KEY to .env (see README).</div>{% endif %}
+<div class="card mb"><form method="post">{% csrf_token %}<label>What is your goal?</label><input name="goal" required minlength="5" maxlength="200" placeholder="e.g. Pass IELTS with band 6.5 / speak confidently at work" value="{{ plan.goal|default:'' }}">
+<div class="grid g2"><div><label>Hours per week</label><input type="number" name="hours" min="1" max="40" value="3"></div><div><label>Weeks</label><input type="number" name="weeks" min="1" max="8" value="4"></div></div>
+<label>Focus areas</label><div class="row">{% for f in focus_options %}<label class="opt" style="margin:0"><input type="checkbox" name="focus" value="{{ f }}"> {{ f }}</label>{% endfor %}</div>
+<button class="btn mt">{% if plan %}Create a new plan{% else %}Create my plan{% endif %}</button></form></div>
+{% if data %}<div class="card"><div class="row between"><h2>Your plan: {{ plan.goal }}</h2><span class="badge">{{ pct }}% done</span></div><div class="bar mb"><i style="width:{{ pct }}%"></i></div><p>{{ data.summary }}</p></div>
+{% for w in data.weeks %}<div class="card mt"><h3>{{ w.title }}</h3><p class="muted">{{ w.focus }}</p><ul style="list-style:none;padding:0">{% for t in w.tasks %}<li style="{% if t.done %}opacity:.55{% endif %}"><label class="opt" style="margin:3px 0"><input type="checkbox" data-task-key="{{ t.key }}" data-url="{% url 'tutor:plan_toggle' %}" {% if t.done %}checked{% endif %}> {{ t.text }}</label></li>{% endfor %}</ul></div>{% endfor %}
+{% if data.tips %}<div class="card mt"><h3>Tips</h3><ul>{% for t in data.tips %}<li>{{ t }}</li>{% endfor %}</ul></div>{% endif %}{% endif %}{% endblock %}

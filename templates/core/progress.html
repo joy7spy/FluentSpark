@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Progress{% endblock %}
+{% block content %}<h1>Your progress</h1>
+<div class="grid g4"><div class="card stat"><span class="ic">⭐</span><div><span class="muted small">Total XP</span><b>{{ me.xp }}</b></div></div>
+<div class="card stat"><span class="ic">🔥</span><div><span class="muted small">Streak</span><b>{{ me.streak }}</b></div></div>
+<div class="card stat"><span class="ic">🏆</span><div><span class="muted small">Best streak</span><b>{{ me.longest_streak }}</b></div></div>
+<div class="card stat"><span class="ic">⏱️</span><div><span class="muted small">Est. study time</span><b>{{ total_minutes }} min</b></div></div></div>
+<div class="card mt"><h2>XP — last 14 days</h2><div class="chart">{% for d, x in days %}<div title="{{ x }} XP"><i style="height:{% widthratio x max 100 %}%"></i>{{ d|date:"j" }}</div>{% endfor %}</div></div>
+<div class="grid g2 mt"><div class="card"><h2>Skills</h2>{% for s in skills %}<div class="row between small"><span>{{ s.icon }} {{ s.name }}</span><b>{{ s.pct }}%</b></div><div class="bar mb"><i style="width:{{ s.pct }}%"></i></div>{% endfor %}</div>
+<div class="card"><h2>Recent quizzes</h2>{% for a in attempts %}<div class="row between"><a href="{% url 'learning:quiz_result' a.quiz_id a.id %}">{{ a.quiz.title }}</a><span class="badge">{{ a.score }}/{{ a.total }}</span></div>{% empty %}<p class="muted">No quizzes taken yet.</p>{% endfor %}
+<h2 class="mt">Activity breakdown</h2>{% for k in by_kind %}<div class="row between small"><span>{{ k.kind|title }}</span><span>{{ k.n }} × · {{ k.xp }} XP</span></div>{% endfor %}</div></div>{% endblock %}

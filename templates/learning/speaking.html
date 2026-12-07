@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Speaking{% endblock %}
+{% block content %}<h1>🎤 Speaking practice</h1><p class="muted">Record your answer (Chrome/Edge) or type it, then get AI feedback.</p>
+{% include "learning/_levels.html" %}
+<div class="grid g3">{% for p in prompts %}<div class="card"><span class="badge {{ p.level }}">{{ p.level }}</span><h3 class="mt">{{ p.title }}</h3><p class="muted small">{{ p.prompt|truncatechars:100 }}</p><a class="btn sm" href="{% url 'learning:speaking_practice' p.pk %}">Practise</a></div>{% endfor %}</div>
+<h2 class="mt">Recent attempts</h2><div class="card">{% for a in attempts %}<p><b>{{ a.prompt.title }}</b> — {% if a.score is not None %}{{ a.score }}/100{% endif %} <span class="muted small">{{ a.created|timesince }} ago</span></p>{% empty %}<p class="muted">No attempts yet.</p>{% endfor %}</div>{% endblock %}

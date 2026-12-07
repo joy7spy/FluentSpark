@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Conversation practice{% endblock %}
+{% block content %}<h1>💬 AI conversation practice</h1><p class="muted">Pick a real-life scenario. The AI plays a role and gently corrects your mistakes.</p>
+<div class="grid g3">{% for key, s in scenarios.items %}<div class="card"><h3>{{ s.0 }}</h3><p class="muted small">{{ s.1 }}</p><form method="post" action="{% url 'tutor:new' %}">{% csrf_token %}<input type="hidden" name="mode" value="conversation"><input type="hidden" name="scenario" value="{{ key }}"><button class="btn sm">Start</button></form></div>{% endfor %}</div>
+<h2 class="mt">Previous conversations</h2><div class="card">{% for s in sessions %}<div class="row between"><a href="{% url 'tutor:chat' s.pk %}">{{ s.title }}</a><span class="muted small">{{ s.updated|timesince }} ago</span></div>{% empty %}<p class="muted">None yet.</p>{% endfor %}</div>{% endblock %}

@@ -1,0 +1,1 @@
+<div class="pills"><a class="pill {% if not lvl %}on{% endif %}" href="?">All levels</a>{% for k, v in levels %}<a class="pill {% if lvl == k %}on{% endif %}" href="?level={{ k }}">{{ k }}</a>{% endfor %}</div>

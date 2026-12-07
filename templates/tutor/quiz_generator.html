@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Quiz generator{% endblock %}
+{% block content %}<h1>🎲 AI quiz generator</h1>
+{% if not configured %}<div class="msg error">Gemini is not configured. Add GEMINI_API_KEY to .env (see README).</div>{% endif %}
+<div class="card"><form method="post">{% csrf_token %}<label>Topic</label><input name="topic" required minlength="3" maxlength="120" placeholder="e.g. Past simple vs present perfect, travel vocabulary, phrasal verbs">
+<div class="grid g3"><div><label>Level</label><select name="level">{% for k, v in levels %}<option value="{{ k }}" {% if k == me.level %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+<div><label>Type</label><select name="kind"><option value="grammar">Grammar</option><option value="vocabulary">Vocabulary</option><option value="reading">Reading comprehension</option></select></div>
+<div><label>Questions</label><input type="number" name="count" min="3" max="10" value="5"></div></div><button class="btn mt">Generate quiz</button></form></div>
+{% if mine %}<h2 class="mt">Your generated quizzes</h2><div class="card">{% for q in mine %}<p><a href="{% url 'learning:quiz' q.pk %}">{{ q.title }}</a> <span class="badge {{ q.level }}">{{ q.level }}</span></p>{% endfor %}</div>{% endif %}{% endblock %}

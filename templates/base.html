@@ -1,0 +1,58 @@
+{% load static fs %}<!DOCTYPE html>
+<html lang="en" data-theme="{% if me %}{{ me.theme }}{% else %}light{% endif %}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}FluentSpark{% endblock %} · FluentSpark</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<script>try{var t=localStorage.getItem('fs-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+{% if user.is_authenticated %}
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <a class="logo" href="{% url 'core:dashboard' %}"><span>✨</span> FluentSpark</a>
+  <a class="nav {% if request.path == '/' %}on{% endif %}" href="{% url 'core:dashboard' %}">🏠 Dashboard</a>
+  <div class="nav-h">Learn</div>
+  <a class="nav {% if '/reading' in request.path %}on{% endif %}" href="{% url 'learning:reading' %}">📖 Reading</a>
+  <a class="nav {% if '/vocabulary' in request.path %}on{% endif %}" href="{% url 'learning:vocab' %}">🗂️ Vocabulary</a>
+  <a class="nav {% if '/grammar' in request.path or '/quiz' in request.path %}on{% endif %}" href="{% url 'learning:grammar' %}">🧩 Grammar & Quizzes</a>
+  <a class="nav {% if '/listening' in request.path %}on{% endif %}" href="{% url 'learning:listening' %}">🎧 Listening</a>
+  <a class="nav {% if '/writing/' in request.path %}on{% endif %}" href="{% url 'learning:writing' %}">✍️ Writing</a>
+  <a class="nav {% if '/speaking' in request.path %}on{% endif %}" href="{% url 'learning:speaking' %}">🎤 Speaking</a>
+  <div class="nav-h">AI tools</div>
+  <a class="nav {% if request.path == '/tutor/' or '/tutor/chat' in request.path %}on{% endif %}" href="{% url 'tutor:home' %}">🤖 AI Tutor</a>
+  <a class="nav {% if '/tutor/conversation' in request.path %}on{% endif %}" href="{% url 'tutor:conversation' %}">💬 Conversation</a>
+  <a class="nav {% if 'writing-assistant' in request.path %}on{% endif %}" href="{% url 'tutor:writing_assistant' %}">📝 Writing assistant</a>
+  <a class="nav {% if 'quiz-generator' in request.path %}on{% endif %}" href="{% url 'tutor:quiz_generator' %}">🎲 Quiz generator</a>
+  <a class="nav {% if '/tutor/plan' in request.path %}on{% endif %}" href="{% url 'tutor:plan' %}">🗺️ Learning plan</a>
+  <div class="nav-h">Community</div>
+  <a class="nav {% if '/spark' in request.path %}on{% endif %}" href="{% url 'community:feed' %}">✨ SparkSpace</a>
+  <div class="nav-h">Me</div>
+  <a class="nav {% if '/progress' in request.path %}on{% endif %}" href="{% url 'core:progress' %}">📈 Progress</a>
+  <a class="nav {% if '/achievements' in request.path %}on{% endif %}" href="{% url 'core:achievements' %}">🏅 Achievements</a>
+  <a class="nav {% if '/bookmarks' in request.path %}on{% endif %}" href="{% url 'core:bookmarks' %}">🔖 Bookmarks</a>
+  <a class="nav {% if '/account/settings' in request.path %}on{% endif %}" href="{% url 'accounts:settings' %}">⚙️ Settings</a>
+  <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn ghost sm" style="margin:12px 10px">Log out</button></form>
+</aside>
+<div class="main">
+  <header class="topbar">
+    <button class="btn ghost sm menu-btn" id="menu" aria-label="Menu">☰</button>
+    <form class="search" action="{% url 'core:search' %}"><input name="q" placeholder="Search lessons, articles, words…" value="{{ q|default:'' }}" maxlength="60"></form>
+    <span class="sp"></span>
+    <span class="badge">🔥 {{ me.streak }}</span><span class="badge">⭐ {{ me.xp }} XP</span>
+    <button class="btn ghost sm" id="theme" title="Toggle theme">🌓</button>
+    <a class="btn ghost sm" href="{% url 'core:notifications' %}">🔔{% if unread_count %} {{ unread_count }}{% endif %}</a>
+    <a class="row" href="{% url 'accounts:profile' %}"><span class="av" style="background:var(--brand)">{{ me.name|initial }}</span></a>
+  </header>
+  <main class="content">
+    {% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</div></div>
+{% else %}
+<main class="auth">{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}{% block auth %}{% endblock %}</main>
+{% endif %}
+<script src="{% static 'js/app.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body></html>

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Listening{% endblock %}
+{% block content %}<h1>🎧 Listening practice</h1><p class="muted">Listen with your browser's voice, then answer the questions.</p>
+{% include "learning/_levels.html" %}
+<div class="grid g2">{% for x in items %}<div class="card"><span class="badge {{ x.level }}">{{ x.level }}</span><h3 class="mt">{{ x.title }}</h3><p class="muted small">{{ x.description }}</p><a class="btn sm" href="{% url 'learning:listen' x.slug %}">Start listening</a></div>{% empty %}<p class="muted">No exercises for this level.</p>{% endfor %}</div>{% endblock %}

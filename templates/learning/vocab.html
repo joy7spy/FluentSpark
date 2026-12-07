@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Vocabulary{% endblock %}
+{% block content %}<div class="row between"><h1>🗂️ Vocabulary builder</h1><a class="btn" href="{% url 'learning:vocab_review' %}">🃏 Review flashcards ({{ due }} due)</a></div>
+<div class="grid g2"><div class="card"><h2>Add your own word</h2>
+<form id="custom-word" data-url="{% url 'learning:vocab_custom' %}"><div class="grid g2"><div><label>Word</label><input name="word" required maxlength="60"></div><div><label>Meaning</label><input name="definition" required maxlength="250"></div></div><label>Example (optional)</label><input name="example" maxlength="250"><button class="btn mt">Add to my deck</button></form></div>
+<div class="card"><h2>My deck <span class="badge">{{ deck|length }}</span></h2>{% for d in deck|slice:":8" %}<div class="row between small"><b>{{ d.word.word }}</b><span class="muted">box {{ d.box }} · next {{ d.next_review|date:"M j" }}</span></div>{% empty %}<p class="muted">Your deck is empty. Add words below!</p>{% endfor %}</div></div>
+<h2 class="mt">Word library</h2><form class="row mb"><input name="q" value="{{ q }}" placeholder="Search words…" style="max-width:260px"><button class="btn ghost">Search</button></form>
+{% include "learning/_levels.html" %}
+<div class="grid g3">{% for w in words %}<div class="card"><div class="row between"><b>{{ w.word }}</b><span class="badge {{ w.level }}">{{ w.level }}</span></div><div class="muted small">{{ w.part_of_speech }} · {{ w.topic }}</div><p>{{ w.definition }}</p><p class="muted small">“{{ w.example }}”</p>
+<button class="btn sm {% if w.id in mine %}ghost{% endif %}" data-addword="{{ w.id }}" data-url="{% url 'learning:vocab_add' %}" {% if w.id in mine %}disabled{% endif %}>{% if w.id in mine %}✓ In my deck{% else %}+ Add to deck{% endif %}</button></div>{% empty %}<p class="muted">No words found.</p>{% endfor %}</div>{% endblock %}

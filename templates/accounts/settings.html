@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Settings{% endblock %}
+{% block content %}<h1>Settings</h1>
+<div class="grid g2">
+<div class="card"><h2>Profile & learning</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Save changes</button></form></div>
+<div>
+<div class="card mb"><h2>Security</h2><a class="btn ghost" href="{% url 'accounts:password' %}">Change password</a></div>
+<div class="card"><h2>Delete account</h2><p class="muted small">This permanently deletes your account, progress and posts. It cannot be undone.</p>
+<form method="post" action="{% url 'accounts:delete' %}">{% csrf_token %}<label>Confirm with your password</label><input type="password" name="password" required><button class="btn danger mt" onclick="return confirm('Delete your account permanently?')">Delete my account</button></form></div>
+</div></div>{% endblock %}

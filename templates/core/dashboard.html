@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="hero"><span class="badge" style="background:rgba(255,255,255,.25);color:#fff">Keep it up, {{ me.name }}!</span>
+<h1>Your English journey is soaring! 🚀</h1>
+<p>{% if today_xp >= me.daily_goal_xp %}Daily goal complete — amazing work!{% else %}You need <b>{{ me.daily_goal_xp|add:"0" }}</b> XP today; you have {{ today_xp }}. Focus on <b>{{ weakest.name }}</b> to level up faster.{% endif %}</p>
+<div class="row"><a class="btn" href="{% url weakest.url %}">Continue learning</a><a class="btn ghost" href="{% url 'core:progress' %}">View progress</a></div></section>
+<div class="grid g4 mt">
+<div class="card row"><div class="ring" style="--p:{{ goal_pct }};width:80px;height:80px"><span style="width:60px;height:60px;font-size:.9rem">{{ goal_pct }}%</span></div><div><div class="muted small">Daily goal</div><b>{{ today_xp }} / {{ me.daily_goal_xp }} XP</b></div></div>
+<div class="card stat"><span class="ic">🔥</span><div><span class="muted small">Streak</span><b>{{ me.streak }} days</b></div></div>
+<div class="card stat"><span class="ic">📈</span><div><span class="muted small">XP this week</span><b>{{ week_total }}</b></div></div>
+<div class="card stat"><span class="ic">🏅</span><div><span class="muted small">Achievements</span><b>{{ badges }} badges</b></div></div></div>
+<div class="grid g2 mt">
+<div class="card"><h2>This week</h2><div class="chart">{% for d, x in week %}<div><i style="height:{% widthratio x week_max 100 %}%"></i>{{ d|date:"D" }}</div>{% endfor %}</div></div>
+<div class="card"><h2>Today's to-do</h2>
+<p><a href="{% url 'learning:vocab_review' %}">🃏 Review flashcards</a> — <b>{{ due_words }}</b> due</p>
+{% if plan %}<p><a href="{% url 'tutor:plan' %}">🗺️ Continue your learning plan</a></p>{% else %}<p><a href="{% url 'tutor:plan' %}">🗺️ Create your AI learning plan</a></p>{% endif %}
+<p><a href="{% url 'tutor:conversation' %}">💬 Practise a conversation</a></p>
+<p><a href="{% url 'community:feed' %}">✨ Visit SparkSpace</a></p></div></div>
+<div class="row between mt"><h2>Main language skills</h2><span class="muted small">Core learning areas</span></div>
+<div class="grid g3">{% for s in skills %}<a class="skill {{ s.cls }}" href="{% url s.url %}"><div class="ic">{{ s.icon }}</div><h3>{{ s.name }}</h3><div class="small muted">{{ s.desc }}</div>
+<div class="row between small mt"><span>Progress</span><b>{{ s.pct }}%</b></div><div class="bar"><i style="width:{{ s.pct }}%"></i></div></a>{% endfor %}</div>
+<h2 class="mt">Recent activity</h2><div class="card">{% for a in recent %}<div class="row between"><span>{{ a.note|default:a.kind }}</span><span class="muted small">+{{ a.xp }} XP · {{ a.created|timesince }} ago</span></div>{% empty %}<p class="muted">Nothing yet — start a lesson above!</p>{% endfor %}</div>
+{% endblock %}

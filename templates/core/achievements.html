@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Achievements{% endblock %}
+{% block content %}<h1>Achievements <span class="badge">{{ count }} / {{ total }}</span></h1>
+<div class="grid g4">{% for a in items %}<div class="card center" style="{% if not a.earned %}opacity:.5;filter:grayscale(1){% endif %}"><div style="font-size:2.4rem">{{ a.icon }}</div><b>{{ a.name }}</b><div class="muted small">{{ a.desc }}</div>{% if a.earned %}<div class="small" style="color:var(--ok)">Earned {{ a.earned|date:"M j, Y" }}</div>{% else %}<div class="small muted">Locked</div>{% endif %}</div>{% endfor %}</div>{% endblock %}

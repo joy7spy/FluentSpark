@@ -1,0 +1,2 @@
+<form method="post" action="{% url 'community:report' %}" class="card" style="position:absolute;z-index:5;width:280px">{% csrf_token %}<input type="hidden" name="target" value="{{ target }}"><input type="hidden" name="id" value="{{ oid }}">
+<label>Reason</label><select name="reason">{% for k, v in reasons %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select><label>Details (optional)</label><input name="details" maxlength="300"><button class="btn sm danger mt">Send report</button></form>

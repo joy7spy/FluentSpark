@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Result{% endblock %}
+{% block content %}<div class="card row" style="gap:24px"><div class="ring" style="--p:{{ att.percent }}"><span>{{ att.percent }}%</span></div><div><h1 style="margin:0">{{ att.score }} / {{ att.total }} correct</h1><p class="muted">{% if att.percent == 100 %}Perfect! 🎯 (+10 bonus XP){% elif att.percent >= 60 %}Nice work! Review the mistakes below.{% else %}Keep practising — you'll get there!{% endif %}</p>
+<a class="btn" href="{% url 'learning:quiz' quiz.pk %}">Retry</a> <a class="btn ghost" href="{% url 'learning:quizzes' %}">More quizzes</a></div></div>
+{% for r in rows %}<div class="card mt"><b>{{ forloop.counter }}. {{ r.q.text }}</b>
+{% for letter, text in r.q.options %}<div class="opt {% if letter == r.q.correct %}ok{% elif letter == r.chosen %}bad{% endif %}"><b>{{ letter }}.</b> {{ text }}{% if letter == r.chosen %} ← your answer{% endif %}</div>{% endfor %}
+{% if r.q.explanation %}<p class="muted small">💡 {{ r.q.explanation }}</p>{% endif %}</div>{% endfor %}{% endblock %}

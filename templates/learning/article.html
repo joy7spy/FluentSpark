@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load fs %}{% block title %}{{ a.title }}{% endblock %}
+{% block content %}<a href="{% url 'learning:reading' %}">← All articles</a>
+<div class="card mt"><div class="row between"><div><span class="badge {{ a.level }}">{{ a.level }}</span> <span class="muted small">{{ a.category }} · {{ a.read_minutes }} min</span></div>
+<div class="row"><button class="btn sm ghost" data-speak="article-body" id="ts">🔊 Listen</button><button class="btn sm ghost" data-stop>⏹</button>
+<button class="btn sm ghost bm {% if saved %}on{% endif %}" data-bm="article" data-id="{{ a.pk }}" data-url="{% url 'core:bookmark_toggle' %}">{% if saved %}★ Saved{% else %}☆ Save{% endif %}</button></div></div>
+<h1>{{ a.title }}</h1>
+<div class="article-body" id="article-body" data-lookup="{% url 'learning:vocab_lookup' %}" data-add="{% url 'learning:vocab_add' %}" data-custom="{% url 'learning:vocab_custom' %}">{% for p in a.body|paragraphs %}<p>{{ p }}</p>{% endfor %}</div>
+<form method="post" action="{% url 'learning:article_complete' a.slug %}" class="mt">{% csrf_token %}<button class="btn">{% if is_read %}✓ Read — mark again{% else %}Mark as read (+10 XP){% endif %}</button></form></div>
+{% if quizzes %}<h2 class="mt">Check your understanding</h2>{% for q in quizzes %}<a class="btn" href="{% url 'learning:quiz' q.pk %}">Take: {{ q.title }}</a> {% endfor %}{% endif %}
+<div class="card popup" id="popup"></div>{% endblock %}

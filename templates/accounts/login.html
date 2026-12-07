@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Log in{% endblock %}
+{% block auth %}
+<div class="center mb"><h1>✨ FluentSpark</h1><p class="muted">Practise English every day.</p></div>
+<div class="card"><h2>Log in</h2>
+<form method="post">{% csrf_token %}{{ form.as_p }}
+<input type="hidden" name="next" value="{{ request.GET.next }}">
+<button class="btn" style="width:100%">Log in</button></form>
+<p class="small"><a href="{% url 'accounts:password_reset' %}">Forgot password?</a> · New here? <a href="{% url 'accounts:signup' %}">Create an account</a></p></div>
+{% endblock %}

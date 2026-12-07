@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Search{% endblock %}
+{% block content %}<h1>Search{% if q %}: “{{ q }}”{% endif %}</h1>
+{% if not q or q|length < 2 %}<p class="muted">Type at least 2 characters in the search box.</p>{% else %}
+<div class="card"><h2>Articles</h2>{% for a in res.articles %}<p><a href="{% url 'learning:article' a.slug %}">{{ a.title }}</a> <span class="badge {{ a.level }}">{{ a.level }}</span></p>{% empty %}<p class="muted">No articles.</p>{% endfor %}
+<h2>Grammar</h2>{% for l in res.lessons %}<p><a href="{% url 'learning:lesson' l.slug %}">{{ l.title }}</a></p>{% empty %}<p class="muted">No lessons.</p>{% endfor %}
+<h2>Words</h2>{% for w in res.words %}<p><b>{{ w.word }}</b> — {{ w.definition }}</p>{% empty %}<p class="muted">No words.</p>{% endfor %}</div>{% endif %}{% endblock %}

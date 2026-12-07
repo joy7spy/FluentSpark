@@ -1,0 +1,1 @@
+<div class="row">{% for r in obj.rx %}<button class="rx {% if r.on %}on{% endif %}" data-rx="{{ r.kind }}" data-target="{{ target }}" data-id="{{ obj.id }}" data-url="{% url 'community:react' %}">{{ r.emoji }} <b>{{ r.n }}</b></button>{% endfor %}</div>

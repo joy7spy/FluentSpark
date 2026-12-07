@@ -1,0 +1,4 @@
+<div class="card" style="max-width:480px;margin:0 auto"><h2>{{ title }}</h2>
+{% if validlink is False %}<p>This reset link is invalid or expired. <a href="{% url 'accounts:password_reset' %}">Request a new one</a>.</p>
+{% else %}<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">{{ button|default:"Save" }}</button></form>{% endif %}
+<p class="small"><a href="{% url 'accounts:login' %}">Back to login</a></p></div>
